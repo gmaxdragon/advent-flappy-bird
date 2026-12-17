@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://by7nyx5t5cvmy"]
+
+[ext_resource type="Script" uid="uid://c47rpasm0tjg1" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bmuyklw6nqry0" path="res://addons/bg.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://d3yss82yi8ri1" path="res://santa.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cflhbaw13oql0" path="res://ground.tscn" id="3_lquwl"]
+
+[ext_resource type="FontFile" path="res://snowcap.res" id="font_ui"]
+[ext_resource type="PackedScene" path="res://game_over.tscn" id="game_over"]
+
+[node name="Main" type="Node" unique_id=1436608013]
+script = ExtResource("1_h2yge")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=402101754]
+position = Vector2(432, 468)
+scale = Vector2(2.438, 2.438)
+texture = ExtResource("1_ig7tw")
+
+[node name="ground" parent="." unique_id=614046887 instance=ExtResource("3_lquwl")]
+position = Vector2(430.781, 860.518)
+scale = Vector2(2.438, 2.438)
+
+[node name="santa" parent="." unique_id=690337092 instance=ExtResource("3_1bvp3")]
+
+[node name="goblintimer" type="Timer" parent="." unique_id=1809586531]
+wait_time = 1.5
+
+[node name="GameOver" parent="." instance=ExtResource("game_over")]
+visible = false
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 32.0
+offset_right = 310.0
+offset_bottom = 92.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font_ui")
+theme_override_font_sizes/font_size = 60
+text = "SCORE 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartHint" type="Label" parent="HUD"]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -240.0
+offset_right = 300.0
+offset_bottom = -192.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font_ui")
+theme_override_font_sizes/font_size = 48
+text = "CLICK TO FLY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="restart" from="GameOver" to="." method="new_game"]
+[connection signal="timeout" from="goblintimer" to="." method="_on_goblintimer_timeout"]

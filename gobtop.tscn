@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cdcbimx5rsd88"]
+
+[ext_resource type="Texture2D" uid="uid://bywn3err8chxw" path="res://addons/goblin.png" id="1_goblin"]
+[ext_resource type="Script" uid="uid://cfjf7lqh3mr3k" path="res://gobtop.gd" id="1_hdnxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rykmd"]
+size = Vector2(176, 317)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l16ml"]
+size = Vector2(180, 321)
+
+[sub_resource type="RectangleShape2D" id="Rectangle_score"]
+size = Vector2(8, 298)
+
+[node name="Area2D" type="Area2D" unique_id=1246973364 groups=["pipes"]]
+texture_filter = 1
+script = ExtResource("1_hdnxe")
+
+[node name="lower" type="Sprite2D" parent="." unique_id=513729094]
+position = Vector2(0, 308)
+scale = Vector2(2, 2)
+texture = ExtResource("1_goblin")
+
+[node name="upper" type="Sprite2D" parent="." unique_id=986599503]
+position = Vector2(0, -308)
+scale = Vector2(2, 2)
+texture = ExtResource("1_goblin")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=406786415]
+position = Vector2(0, -309.5)
+shape = SubResource("RectangleShape2D_rykmd")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=125908950]
+position = Vector2(-1, 308.5)
+shape = SubResource("RectangleShape2D_l16ml")
+
+[node name="ScoreArea" type="Area2D" parent="."]
+position = Vector2(204, 0)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea"]
+shape = SubResource("Rectangle_score")
+
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

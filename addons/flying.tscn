@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://addons/flying_00.png" id="1_level"]
+[ext_resource type="Texture2D" path="res://addons/flying_30.png" id="2_up"]
+[ext_resource type="Texture2D" path="res://addons/flying_60.png" id="3_high"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sleigh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_level")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_high")
+}],
+"loop": false,
+"name": &"tilt_up",
+"speed": 4.0
+}]
+
+[node name="Flying" type="AnimatedSprite2D"]
+texture_filter = 1
+position = Vector2(215, 370)
+sprite_frames = SubResource("SpriteFrames_sleigh")
+animation = &"tilt_up"
+autoplay = "tilt_up"

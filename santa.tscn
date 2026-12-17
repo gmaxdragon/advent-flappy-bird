@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d3yss82yi8ri1"]
+
+[ext_resource type="Script" uid="uid://ba8h2gdxobr8r" path="res://santa.gd" id="1_33338"]
+[ext_resource type="Texture2D" uid="uid://dsvfpn1urymp2" path="res://addons/flying_00.png" id="2_eml0r"]
+[ext_resource type="Texture2D" uid="uid://ccv45xwp6p4qq" path="res://addons/flying_30.png" id="3_y03x6"]
+[ext_resource type="Texture2D" uid="uid://be5nao8mkvjvn" path="res://addons/flying_60.png" id="4_b53hx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ig7tw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_eml0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_y03x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b53hx")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2yge"]
+radius = 43.0
+height = 108.0
+
+[node name="santa" type="CharacterBody2D" unique_id=690337092]
+script = ExtResource("1_33338")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=906660893]
+sprite_frames = SubResource("SpriteFrames_ig7tw")
+animation = &"flying"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1041137419]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_h2yge")

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cflhbaw13oql0"]
+
+[ext_resource type="Texture2D" uid="uid://d2kk30yla1rc8" path="res://addons/ground.png" id="1_t7tip"]
+[ext_resource type="Script" uid="uid://d3vkxxrewr5hl" path="res://collision_shape_2d.gd" id="2_tv015"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wnojy"]
+size = Vector2(687, 43)
+
+[node name="ground" type="Area2D" unique_id=614046887]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1487637673]
+position = Vector2(0, 9.5)
+scale = Vector2(1, 1.02381)
+texture = ExtResource("1_t7tip")
+region_enabled = true
+region_rect = Rect2(0, 404, 687, 42)
+region_filter_clip_enabled = true
+
+[node name="LeftChimney" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(-295, -29)
+texture = ExtResource("1_t7tip")
+region_enabled = true
+region_rect = Rect2(32, 388, 33, 16)
+region_filter_clip_enabled = true
+
+[node name="RightChimney" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(312, -29)
+texture = ExtResource("1_t7tip")
+region_enabled = true
+region_rect = Rect2(639, 388, 33, 16)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=152109019]
+position = Vector2(0.5, 9.5)
+shape = SubResource("RectangleShape2D_wnojy")
+script = ExtResource("2_tv015")
+
+[connection signal="body_entered" from="." to="CollisionShape2D" method="_on_ground_body_entered"]

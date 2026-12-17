@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game_over.gd" id="restart"]
+[ext_resource type="FontFile" path="res://snowcap.res" id="font_ui"]
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+content_margin_top = 4.0
+content_margin_bottom = 12.0
+bg_color = Color(0.7725, 0.1098, 0.2235, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1.0000, 0.8196, 0.4039, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+shadow_color = Color(0.0314, 0.0667, 0.1569, 1)
+shadow_size = 4
+shadow_offset = Vector2(0, 7)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+content_margin_top = 4.0
+content_margin_bottom = 12.0
+bg_color = Color(0.9294, 0.2039, 0.2824, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1.0000, 0.9490, 0.6549, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+shadow_color = Color(0.0314, 0.0667, 0.1569, 1)
+shadow_size = 4
+shadow_offset = Vector2(0, 7)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="button_pressed"]
+content_margin_top = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5725, 0.1412, 0.2627, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1.0000, 0.7373, 0.3294, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 1
+shadow_color = Color(0.0314, 0.0667, 0.1569, 1)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+anti_aliasing = false
+
+[node name="GameOver" type="CanvasLayer"]
+layer = 2
+script = ExtResource("restart")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0196, 0.0431, 0.1294, 0.55)
+
+[node name="Title" type="Label" parent="."]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -113.0
+offset_right = 340.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font_ui")
+theme_override_font_sizes/font_size = 96
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="."]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -191.0
+offset_top = 24.0
+offset_right = 191.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("font_ui")
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("button_normal")
+theme_override_styles/hover = SubResource("button_hover")
+theme_override_styles/pressed = SubResource("button_pressed")
+text = "▶ RESTART"
+
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]
