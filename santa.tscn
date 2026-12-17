@@ -23,8 +23,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2yge"]
-radius = 43.0
-height = 108.0
+radius = 36.0
+height = 100.0
 
 [node name="santa" type="CharacterBody2D" unique_id=690337092]
 script = ExtResource("1_33338")

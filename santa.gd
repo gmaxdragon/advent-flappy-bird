@@ -3,9 +3,10 @@ extends CharacterBody2D
 signal landed
 signal ceiling_hit
 
-const GRAVITY := 1600.0
-const MAX_VEL := 660.0
-const FLAP_SPEED := -500.0
+# A tap rises 75 pixels, then returns to the same height in one second.
+const GRAVITY := 600.0
+const MAX_VEL := 400.0
+const FLAP_SPEED := -300.0
 const START_POS := Vector2(100, 400)
 const UP_ANGLE := -25.0
 const DIVE_ANGLE := 62.0
@@ -78,10 +79,10 @@ func land(surface_y: float) -> void:
 func _update_pitch(delta: float) -> void:
 	# Only the artwork tilts. The collision shape stays steady.
 	sprite.position.y = move_toward(sprite.position.y, 0.0, 48.0 * delta)
-	var lift := 1.0 - smoothstep(-280.0, -40.0, velocity.y)
-	var dive := smoothstep(135.0, MAX_VEL, velocity.y)
+	var lift := 1.0 - smoothstep(-170.0, -24.0, velocity.y)
+	var dive := smoothstep(82.0, MAX_VEL, velocity.y)
 	var target := UP_ANGLE * lift + DIVE_ANGLE * dive
 	if falling:
 		target = DIVE_ANGLE
-	var eased := lerpf(sprite.rotation_degrees, target, 1.0 - exp(-17.0 * delta))
-	sprite.rotation_degrees = move_toward(sprite.rotation_degrees, eased, 540.0 * delta)
+	var eased := lerpf(sprite.rotation_degrees, target, 1.0 - exp(-11.0 * delta))
+	sprite.rotation_degrees = move_toward(sprite.rotation_degrees, eased, 330.0 * delta)

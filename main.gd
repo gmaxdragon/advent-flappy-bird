@@ -2,7 +2,8 @@ extends Node
 
 @export var pipe_scene: PackedScene = preload("res://gobtop.tscn")
 
-const SCROLL_SPEED := 240.0  # Screen pixels per second.
+const SCROLL_SPEED := 160.0  # World pixels per second.
+const FIRST_PAIR_X := 740.0
 const PIPE_DELAY := 100
 const PIPE_RANGE := 200
 
@@ -59,9 +60,9 @@ func generate_pipes() -> void:
 	# Keep both goblins anchored, with a few pixels of overlap at each edge.
 	var spread := clampi(pipe.get_reach() - center_y - 4, 0, PIPE_RANGE)
 	var spawn_x := float(screen_size.x + PIPE_DELAY)
-	# Shrinking the window during a run must not stack two obstacles.
+	# Keep the distance between pairs the same on every screen.
 	if not pipes.is_empty():
-		spawn_x = maxf(spawn_x, pipes.back().position.x + SCROLL_SPEED * pipe_timer.wait_time)
+		spawn_x = pipes.back().position.x + SCROLL_SPEED * pipe_timer.wait_time
 	pipe.position = Vector2(spawn_x, center_y + randi_range(-spread, spread))
 	pipe.hit.connect(bird_hit)
 	pipe.scored.connect(_on_scored, CONNECT_ONE_SHOT)
@@ -69,7 +70,7 @@ func generate_pipes() -> void:
 	move_child(pipe, ground.get_index())  # Draw behind the roofs and sleigh.
 	pipes.append(pipe)
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not game_running:
 		return
 	var distance := SCROLL_SPEED * delta
@@ -109,6 +110,13 @@ func _layout_view() -> void:
 	$HUD/StartHint.add_theme_font_size_override("font_size", mini(48, int(view.x / 8.0)))
 	if not game_running and not game_over and not pipes.is_empty():
 		pipes[0].position.x = view.x + PIPE_DELAY
+	elif game_running:
+		_fill_view()
+
+func _fill_view() -> void:
+	var edge := get_viewport().get_visible_rect().size.x + PIPE_DELAY
+	while not pipes.is_empty() and pipes.back().position.x < edge:
+		generate_pipes()
 
 func _place_ground() -> void:
 	var offset := strip_width * 0.5 - ground.position.x / ground.scale.x
@@ -133,11 +141,14 @@ func start_game() -> void:
 	game_running = true
 	$santa.flying = true
 	$santa.flap()
+	# Give the same four-second approach even on a widescreen display.
+	pipes[0].position.x = FIRST_PAIR_X
+	_fill_view()
 	pipe_timer.start()
 
 func _on_goblintimer_timeout() -> void:
 	if game_running:
-		generate_pipes()
+		_fill_view()
 
 func _on_scored() -> void:
 	if game_running:

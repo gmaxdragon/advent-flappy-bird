@@ -23,7 +23,8 @@ scale = Vector2(2.438, 2.438)
 [node name="santa" parent="." unique_id=690337092 instance=ExtResource("3_1bvp3")]
 
 [node name="goblintimer" type="Timer" parent="." unique_id=1809586531]
-wait_time = 1.5
+wait_time = 2.25
+process_callback = 0
 
 [node name="GameOver" parent="." instance=ExtResource("game_over")]
 visible = false
